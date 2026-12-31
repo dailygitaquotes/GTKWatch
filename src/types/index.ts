@@ -187,6 +187,8 @@ export interface SubmissionDraft {
   phone: string;
   description: string;
   price: string;
+  /** Saved photo names, see utils/photos.ts. Missing in older drafts. */
+  photos?: string[];
 }
 
 export interface Submission {
@@ -197,6 +199,7 @@ export interface Submission {
   phone: string;
   description: string;
   price?: number;
+  photos?: string[];
   createdAt: string;
   status: ModerationStatus;
 }

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { EmptyState } from '../components/EmptyState';
+import { PhotoField } from '../components/PhotoField';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { SelectField } from '../components/SelectField';
 import { SubmissionCard } from '../components/SubmissionCard';
@@ -12,6 +13,7 @@ import { CITY_WIDE, LOCALITIES, SUBMISSION_CATEGORIES } from '../types';
 import type { PostLocality, Submission, SubmissionCategory, SubmissionDraft } from '../types';
 import { confirmAction, notify } from '../utils/dialog';
 import { normalisePhone } from '../utils/format';
+import { deletePhotos, MAX_PHOTOS } from '../utils/photos';
 import { newId, saveDraft } from '../utils/storage';
 
 const EMPTY: SubmissionDraft = {
@@ -82,6 +84,7 @@ export function PostScreen() {
       phone,
       description: form.description.trim(),
       ...(takesPrice(form.category) && form.price ? { price: Number(form.price) } : {}),
+      ...(form.photos?.length ? { photos: form.photos } : {}),
       createdAt: new Date().toISOString(),
       status: 'pending',
     };
@@ -100,7 +103,9 @@ export function PostScreen() {
 
   const askDelete = (s: Submission) =>
     confirmAction('Delete this submission?', `"${s.title}" will be removed from this phone.`, 'Delete', () => {
-      removeSubmission(s.id).catch(() => notify('Not deleted', 'Please try again.'));
+      removeSubmission(s.id)
+        .then(() => deletePhotos(s.photos))
+        .catch(() => notify('Not deleted', 'Please try again.'));
     });
 
   const hint = HINTS[form.category];
@@ -199,6 +204,18 @@ export function PostScreen() {
           />
         </Field>
 
+        <Field label={`Photos (optional, up to ${MAX_PHOTOS})`}>
+          <PhotoField
+            photos={form.photos ?? []}
+            onAdd={(names) => setForm((f) => ({ ...f, photos: [...(f.photos ?? []), ...names].slice(0, MAX_PHOTOS) }))}
+            onRemove={(name) => {
+              setForm((f) => ({ ...f, photos: f.photos?.filter((p) => p !== name) }));
+              deletePhotos([name]);
+            }}
+          />
+          <Text style={styles.hint}>Please don't include other people's faces, ID cards or number plates.</Text>
+        </Field>
+
         <Pressable
           accessibilityRole="button"
           disabled={saving}
@@ -279,6 +296,7 @@ const styles = StyleSheet.create({
   },
   multiline: { minHeight: 84, textAlignVertical: 'top' },
   invalid: { borderColor: colors.red },
+  hint: { fontSize: 13, color: colors.textMuted },
   error: { fontSize: 14, color: colors.red },
   submit: {
     minHeight: 52,

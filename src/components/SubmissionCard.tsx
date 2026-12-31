@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors, space } from '../theme';
 import type { Submission } from '../types';
 import { formatMinutesAgo, formatRupees, minutesSince } from '../utils/format';
+import { photoUri } from '../utils/photos';
 import { Badge } from './Badge';
 import type { IconName, Tone } from './Badge';
 import { Card } from './Card';
@@ -39,6 +40,18 @@ export function SubmissionCard({ submission: s, onDelete }: { submission: Submis
         </Text>
       ) : null}
       <Text style={styles.description}>{s.description}</Text>
+      {s.photos?.length ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.photos}>
+          {s.photos.map((name, i) => (
+            <Image
+              key={name}
+              source={{ uri: photoUri(name) }}
+              accessibilityLabel={`Photo ${i + 1} of ${s.title}`}
+              style={styles.photo}
+            />
+          ))}
+        </ScrollView>
+      ) : null}
       <View style={styles.meta}>
         <MetaRow icon="pricetag-outline" text={s.category} />
         <MetaRow icon="location-outline" text={s.locality} />
@@ -55,5 +68,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 16, fontWeight: '700', color: colors.slate, marginTop: 5 },
   price: { fontSize: 16, fontWeight: '700', color: colors.slate, marginTop: 2 },
   description: { fontSize: 14, lineHeight: 20, color: colors.slate, marginTop: 4 },
+  photos: { gap: space.sm, paddingTop: 8 },
+  photo: { width: 108, height: 81, borderRadius: 8, backgroundColor: colors.slateTint },
   meta: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.lg, rowGap: 3, marginTop: 6 },
 });
