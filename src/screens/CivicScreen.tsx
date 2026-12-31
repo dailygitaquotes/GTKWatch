@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { ChipBar, LocalityBar } from '../components/ChipBar';
+import { CalendarCard } from '../components/CalendarCard';
 import { CivicCard } from '../components/CivicCard';
 import { EmptyState } from '../components/EmptyState';
 import { HelplineCard, LocalPagesCard } from '../components/QuickListCard';
@@ -47,6 +48,9 @@ export function CivicScreen() {
           <View style={styles.header}>
             <View style={styles.item}>
               <StatusStrip nh10={nh10Status} utilities={utilityStatus} />
+            </View>
+            <View style={styles.item}>
+              <CalendarCard />
             </View>
             <View style={styles.item}>
               <HelplineCard />

@@ -1,0 +1,180 @@
+[
+  {
+    "date": "2027-01-01",
+    "name": "New Year's Day"
+  },
+  {
+    "date": "2027-01-15",
+    "name": "Maghe Sankranti"
+  },
+  {
+    "date": "2027-01-26",
+    "name": "Republic Day"
+  },
+  {
+    "date": "2027-02-07",
+    "name": "Sonam Lochhar and Losar"
+  },
+  {
+    "date": "2027-02-20",
+    "name": "Bhumchu"
+  },
+  {
+    "date": "2027-02-26",
+    "name": "Khas Chettri Bahun Kalyan Sangh Foundation Day"
+  },
+  {
+    "date": "2027-03-10",
+    "name": "Id-Ul-Fitr"
+  },
+  {
+    "date": "2027-03-22",
+    "name": "Holi"
+  },
+  {
+    "date": "2027-03-26",
+    "name": "Good Friday"
+  },
+  {
+    "date": "2027-04-14",
+    "name": "Dr. B.R. Ambedkar Jayanti"
+  },
+  {
+    "date": "2027-04-15",
+    "name": "Ramnawami (Chaite Dasain)"
+  },
+  {
+    "date": "2027-05-01",
+    "name": "Labour Day",
+    "restricted": true
+  },
+  {
+    "date": "2027-05-16",
+    "name": "State Day"
+  },
+  {
+    "date": "2027-05-20",
+    "name": "Shyadar Pidar"
+  },
+  {
+    "date": "2027-05-25",
+    "name": "Ubhauli Sakewa",
+    "restricted": true
+  },
+  {
+    "date": "2027-05-29",
+    "name": "Birthday of Late Tenzing Norgay Sherpa",
+    "restricted": true
+  },
+  {
+    "date": "2027-06-18",
+    "name": "Saga Dawa"
+  },
+  {
+    "date": "2027-07-06",
+    "name": "Birthday of H.H. the Dalai Lama",
+    "restricted": true
+  },
+  {
+    "date": "2027-07-13",
+    "name": "Bhanu Jayanti"
+  },
+  {
+    "date": "2027-07-27",
+    "name": "Sarathi (Chalak) Diwas",
+    "restricted": true
+  },
+  {
+    "date": "2027-08-06",
+    "name": "Drukpa Tshe-zi"
+  },
+  {
+    "date": "2027-08-08",
+    "name": "Tendong Lho Rum Faat"
+  },
+  {
+    "date": "2027-08-11",
+    "name": "Guru Rimpoche's Thungkar Tshechu"
+  },
+  {
+    "date": "2027-08-15",
+    "name": "Independence Day"
+  },
+  {
+    "date": "2027-08-20",
+    "name": "Nepali Bhasa Manyata Diwas"
+  },
+  {
+    "date": "2027-08-25",
+    "name": "Janmashtami"
+  },
+  {
+    "date": "2027-09-03",
+    "name": "Teej (Haritalika)"
+  },
+  {
+    "date": "2027-09-14",
+    "name": "Indrajatra"
+  },
+  {
+    "date": "2027-09-15",
+    "name": "Pang Lhabsol"
+  },
+  {
+    "date": "2027-10-02",
+    "name": "Gandhi Jayanti"
+  },
+  {
+    "date": "2027-10-05",
+    "name": "Birthday of Late Nar Bahadur Bhandari"
+  },
+  {
+    "date": "2027-10-08",
+    "name": "Durga Puja (Dasain)",
+    "endDate": "2027-10-12"
+  },
+  {
+    "date": "2027-10-29",
+    "name": "Laxmi Puja (Deepawali)",
+    "endDate": "2027-10-31"
+  },
+  {
+    "date": "2027-11-04",
+    "name": "Chhat Puja",
+    "restricted": true
+  },
+  {
+    "date": "2027-11-20",
+    "name": "Lhabab Duechen"
+  },
+  {
+    "date": "2027-11-23",
+    "name": "Birth anniversary of Shri Satya Sai Baba",
+    "restricted": true
+  },
+  {
+    "date": "2027-12-13",
+    "name": "Puhgal Parim and Teyongshi Sirijunga Sawan Tongnam"
+  },
+  {
+    "date": "2027-12-15",
+    "name": "Chasok Tongnam"
+  },
+  {
+    "date": "2027-12-18",
+    "name": "Sakewa and Barahimijong"
+  },
+  {
+    "date": "2027-12-25",
+    "name": "Christmas"
+  },
+  {
+    "date": "2027-12-26",
+    "name": "Kagyed Dance"
+  },
+  {
+    "date": "2027-12-28",
+    "name": "Losoong / Namsoong (Tamu Lochar on 30 December)",
+    "endDate": "2027-12-31"
+  }
+]

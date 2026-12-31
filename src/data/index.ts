@@ -1,5 +1,5 @@
 import { RENT_EXPIRY_DAYS } from '../config';
-import type { Business, CivicPost, Helpline, RentListing, Service, ModerationStatus, Spotlight, TownStatus, UtilityStatus } from '../types';
+import type { Business, CivicPost, Helpline, Holiday, RentListing, Service, ModerationStatus, Spotlight, TownStatus, UtilityStatus } from '../types';
 import { minutesSince } from '../utils/format';
 import civicJson from './civic.json';
 import entrepreneursJson from './entrepreneurs.json';
@@ -7,6 +7,7 @@ import helplinesJson from './helplines.json';
 import rentJson from './rent.json';
 import servicesJson from './services.json';
 import spotlightJson from './spotlight.json';
+import holidaysJson from './holidays.json';
 import localPagesJson from './local_pages.json';
 import nh10Json from './nh10_status.json';
 import utilityJson from './utility_status.json';
@@ -17,6 +18,11 @@ const isApproved = (row: { status: ModerationStatus }) => row.status === 'approv
 export const nh10Status = nh10Json as TownStatus;
 export const utilityStatus = utilityJson as UtilityStatus[];
 export const localPages: { label: string; url: string }[] = localPagesJson;
+/**
+ * Sikkim Home Department notification 07/Home/2026, 13 October 2026.
+ * Add next year's dates to holidays.json when the new almanac comes out.
+ */
+export const holidays = holidaysJson as Holiday[];
 export const helplines = helplinesJson as Helpline[];
 
 /** Age in minutes, for both dated posts and samples. */

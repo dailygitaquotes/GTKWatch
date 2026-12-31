@@ -76,6 +76,15 @@ export interface CivicPost {
   status: ModerationStatus;
 }
 
+/** Dates are plain YYYY-MM-DD. */
+export interface Holiday {
+  date: string;
+  endDate?: string;
+  name: string;
+  /** Government staff may choose only one of these a year; offices stay open. */
+  restricted?: boolean;
+}
+
 export interface Helpline {
   label: string;
   phone: string;
