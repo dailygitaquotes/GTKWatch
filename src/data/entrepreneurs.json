@@ -1,0 +1,125 @@
+[
+  {
+    "id": "bz1",
+    "name": "Aama's Oven",
+    "category": "Home Kitchens & Bakers",
+    "pitch": "Buckwheat cookies, millet bread and birthday cakes baked at home.",
+    "locality": "Tadong",
+    "hours": "Order a day ahead · 8 AM – 6 PM",
+    "phone": "+910000000043",
+    "instagram": "gtkwatch.sample",
+    "status": "approved"
+  },
+  {
+    "id": "bz2",
+    "name": "Thukpa & Co. Home Kitchen",
+    "category": "Home Kitchens & Bakers",
+    "pitch": "Hand-pulled thukpa and phagshapa tiffins, delivered hot.",
+    "locality": "Arithang",
+    "hours": "Mon – Sat · 11 AM – 8 PM",
+    "tag": "New Launch",
+    "phone": "+910000000044",
+    "status": "approved"
+  },
+  {
+    "id": "bz3",
+    "name": "Red Panda Knits",
+    "category": "Handmade & Craft",
+    "pitch": "Hand-knit wool caps, socks and mufflers for real mountain winters.",
+    "locality": "MG Marg",
+    "hours": "Daily · 10 AM – 7 PM",
+    "tag": "Pop-Up",
+    "phone": "+910000000045",
+    "instagram": "gtkwatch.sample",
+    "status": "approved"
+  },
+  {
+    "id": "bz4",
+    "name": "Nettle & Loom",
+    "category": "Handmade & Craft",
+    "pitch": "Bags and table runners woven from wild nettle fibre by Lepcha weavers.",
+    "locality": "Development Area",
+    "hours": "Tue – Sun · 10 AM – 5 PM",
+    "phone": "+910000000046",
+    "instagram": "gtkwatch.sample",
+    "status": "approved"
+  },
+  {
+    "id": "bz5",
+    "name": "Cloudline Coffee",
+    "category": "Cafes & Homestays",
+    "pitch": "Small-batch hill coffee, warm corners and board games on foggy days.",
+    "locality": "MG Marg",
+    "hours": "Daily · 9 AM – 9 PM",
+    "phone": "+910000000047",
+    "instagram": "gtkwatch.sample",
+    "status": "approved"
+  },
+  {
+    "id": "bz6",
+    "name": "Pine Porch Homestay",
+    "category": "Cafes & Homestays",
+    "pitch": "Three quiet rooms, home-cooked dinners and a view of the valley.",
+    "locality": "Sichey",
+    "hours": "Check-in from 12 PM",
+    "phone": "+910000000048",
+    "instagram": "gtkwatch.sample",
+    "status": "approved"
+  },
+  {
+    "id": "bz7",
+    "name": "Ridge Riders Rentals",
+    "category": "Tours & Rentals",
+    "pitch": "Bikes, helmets and riding jackets by the day, with route tips.",
+    "locality": "Deorali",
+    "hours": "Daily · 7 AM – 7 PM",
+    "tag": "New Launch",
+    "phone": "+910000000049",
+    "instagram": "gtkwatch.sample",
+    "status": "approved"
+  },
+  {
+    "id": "bz8",
+    "name": "Slow Sikkim Walks",
+    "category": "Tours & Rentals",
+    "pitch": "Half-day food and heritage walks led by people who grew up here.",
+    "locality": "Vajra",
+    "hours": "Weekends · 8 AM and 2 PM",
+    "phone": "+910000000050",
+    "instagram": "gtkwatch.sample",
+    "status": "approved"
+  },
+  {
+    "id": "bz9",
+    "name": "Fern Frame Studio",
+    "category": "Creative Services",
+    "pitch": "Wedding, café and product photography in natural mountain light.",
+    "locality": "Development Area",
+    "hours": "By appointment",
+    "phone": "+910000000051",
+    "instagram": "gtkwatch.sample",
+    "status": "approved"
+  },
+  {
+    "id": "bz10",
+    "name": "Lali Guras Designs",
+    "category": "Creative Services",
+    "pitch": "Logos, menus and wedding cards in English, Nepali and Bhutia.",
+    "locality": "Tadong",
+    "hours": "Mon – Fri · 10 AM – 6 PM",
+    "phone": "+910000000052",
+    "instagram": "gtkwatch.sample",
+    "status": "approved"
+  },
+  {
+    "id": "bz11",
+    "name": "Timur Pickle House",
+    "category": "Home Kitchens & Bakers",
+    "pitch": "Dalle chilli, bamboo shoot and churpi pickles in small jars.",
+    "locality": "Deorali",
+    "hours": "Daily · 9 AM – 5 PM",
+    "tag": "Pop-Up",
+    "phone": "+910000000053",
+    "status": "approved"
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "cv1",
+    "category": "Alerts",
+    "title": "NH10: one lane open near 29th Mile",
+    "description": "Debris being cleared. Expect 30–45 minutes of waiting towards Rangpo. Small vehicles are moving.",
+    "locality": "All Gangtok",
+    "minutesAgo": 25,
+    "status": "approved"
+  },
+  {
+    "id": "cv2",
+    "category": "Blood / Emergency",
+    "title": "O negative blood needed today",
+    "description": "2 units needed for a surgery patient at STNM Hospital. Please call before coming.",
+    "locality": "Development Area",
+    "minutesAgo": 48,
+    "phone": "+910000000001",
+    "status": "approved"
+  },
+  {
+    "id": "cv3",
+    "category": "Alerts",
+    "title": "Power cut in Tadong, 10 AM – 1 PM",
+    "description": "Transformer maintenance near the college. Lower Tadong and Daragaon side affected.",
+    "locality": "Tadong",
+    "minutesAgo": 130,
+    "status": "approved"
+  },
+  {
+    "id": "cv4",
+    "category": "Lost & Found",
+    "title": "Found: brown wallet near the taxi stand",
+    "description": "Has a few cards and some cash. Call and tell me the name on the cards to claim it.",
+    "locality": "Deorali",
+    "minutesAgo": 190,
+    "phone": "+910000000002",
+    "status": "approved"
+  },
+  {
+    "id": "cv5",
+    "category": "Events",
+    "title": "Weekend farmers' market",
+    "description": "Organic vegetables, churpi, local honey and pickles from village growers. Saturday, 8 AM to 2 PM.",
+    "locality": "MG Marg",
+    "minutesAgo": 320,
+    "phone": "+910000000003",
+    "status": "approved"
+  },
+  {
+    "id": "cv6",
+    "category": "Lost & Found",
+    "title": "Missing: small black Lhasa Apso, 'Momo'",
+    "description": "Last seen near the Sichey playground wearing a red collar. Friendly, but shy with strangers.",
+    "locality": "Sichey",
+    "minutesAgo": 410,
+    "phone": "+910000000004",
+    "status": "approved"
+  },
+  {
+    "id": "cv7",
+    "category": "Alerts",
+    "title": "Water tanker timing changed",
+    "description": "Tanker will reach Arithang at 6:30 AM instead of 8 AM until the pipeline repair is done.",
+    "locality": "Arithang",
+    "minutesAgo": 560,
+    "phone": "+910000000005",
+    "status": "approved"
+  },
+  {
+    "id": "cv8",
+    "category": "Blood / Emergency",
+    "title": "B positive platelet donor needed",
+    "description": "Needed within two days for a dengue patient. Pick-up and drop can be arranged.",
+    "locality": "Tadong",
+    "minutesAgo": 720,
+    "phone": "+910000000006",
+    "status": "approved"
+  },
+  {
+    "id": "cv9",
+    "category": "Events",
+    "title": "Free eye check-up camp",
+    "description": "For senior citizens and school children. Sunday, 10 AM to 3 PM, at the community hall.",
+    "locality": "Vajra",
+    "minutesAgo": 1500,
+    "phone": "+910000000007",
+    "status": "approved"
+  },
+  {
+    "id": "cv10",
+    "category": "Alerts",
+    "title": "Footpath closed near the school gate",
+    "description": "Retaining wall work in progress. Use the upper steps. Expected to reopen in 5 days.",
+    "locality": "Development Area",
+    "minutesAgo": 1750,
+    "status": "approved"
+  },
+  {
+    "id": "cv11",
+    "category": "Lost & Found",
+    "title": "Lost: bunch of keys with a yak keychain",
+    "description": "Dropped somewhere between the ropeway and Deorali bazaar on Tuesday evening.",
+    "locality": "Deorali",
+    "minutesAgo": 2100,
+    "phone": "+910000000008",
+    "status": "approved"
+  },
+  {
+    "id": "cv12",
+    "category": "Events",
+    "title": "Open mic and acoustic evening",
+    "description": "Nepali, Bhutia, Lepcha and English sets welcome. Friday, 5 PM. Sign up at the door.",
+    "locality": "MG Marg",
+    "minutesAgo": 2600,
+    "phone": "+910000000009",
+    "status": "approved"
+  },
+  {
+    "id": "cv13",
+    "category": "Alerts",
+    "title": "Garbage pick-up moved to Thursday",
+    "description": "Collection in Vajra shifts by one day this week. Please keep waste inside until the truck arrives.",
+    "locality": "Vajra",
+    "minutesAgo": 3000,
+    "status": "approved"
+  },
+  {
+    "id": "cv14",
+    "category": "Events",
+    "title": "Neighbourhood clean-up morning",
+    "description": "Gloves and bags provided, tea and sel roti after. Sunday, 7 AM, meet at the main steps.",
+    "locality": "Sichey",
+    "minutesAgo": 4200,
+    "phone": "+910000000010",
+    "status": "approved"
+  }
+]

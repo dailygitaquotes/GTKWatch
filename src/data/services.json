@@ -1,0 +1,200 @@
+[
+  {
+    "id": "sv1",
+    "name": "Bikash Rai",
+    "category": "Plumbers",
+    "trade": "Plumber",
+    "locality": "Tadong",
+    "verified": true,
+    "note": "Leaks, geyser fitting and frozen pipes. Same-day visits before 4 PM.",
+    "phone": "+910000000011",
+    "status": "approved"
+  },
+  {
+    "id": "sv2",
+    "name": "Suren Tamang",
+    "category": "Plumbers",
+    "trade": "Plumber",
+    "locality": "Sichey",
+    "verified": false,
+    "note": "Bathroom fittings, water tanks and pump repair.",
+    "phone": "+910000000012",
+    "status": "approved"
+  },
+  {
+    "id": "sv3",
+    "name": "Karma Bhutia",
+    "category": "Electricians",
+    "trade": "Electrician",
+    "locality": "Development Area",
+    "verified": true,
+    "note": "House wiring, inverters and heaters. 12 years in Gangtok.",
+    "phone": "+910000000013",
+    "status": "approved"
+  },
+  {
+    "id": "sv4",
+    "name": "Prakash Chettri",
+    "category": "Electricians",
+    "trade": "Electrician",
+    "locality": "Deorali",
+    "verified": false,
+    "note": "Small jobs welcome: switches, fans and lights.",
+    "phone": "+910000000014",
+    "status": "approved"
+  },
+  {
+    "id": "sv5",
+    "name": "Mingma Sherpa",
+    "category": "Carpenters",
+    "trade": "Carpenter",
+    "locality": "Arithang",
+    "verified": true,
+    "note": "Modular kitchens, wardrobes and door repair. Free measuring visit.",
+    "phone": "+910000000015",
+    "status": "approved"
+  },
+  {
+    "id": "sv6",
+    "name": "Dilip Sharma",
+    "category": "Carpenters",
+    "trade": "Carpenter",
+    "locality": "Tadong",
+    "verified": false,
+    "note": "Beds, shelves and window frames. Works with pine and ply.",
+    "phone": "+910000000016",
+    "status": "approved"
+  },
+  {
+    "id": "sv7",
+    "name": "Nima Lepcha",
+    "category": "Painters",
+    "trade": "Painter",
+    "locality": "Vajra",
+    "verified": true,
+    "note": "Interior and exterior painting, damp-proofing for monsoon walls.",
+    "phone": "+910000000017",
+    "status": "approved"
+  },
+  {
+    "id": "sv8",
+    "name": "Rajen Subba",
+    "category": "Painters",
+    "trade": "Painter",
+    "locality": "MG Marg",
+    "verified": false,
+    "note": "Single rooms from one day. Brings own ladders and covers.",
+    "phone": "+910000000018",
+    "status": "approved"
+  },
+  {
+    "id": "sv9",
+    "name": "Sunita Gurung",
+    "category": "Daily Help",
+    "trade": "House Help",
+    "locality": "Development Area",
+    "verified": true,
+    "note": "Cooking and cleaning, mornings only. References available.",
+    "phone": "+910000000019",
+    "status": "approved"
+  },
+  {
+    "id": "sv10",
+    "name": "Phul Maya Limboo",
+    "category": "Daily Help",
+    "trade": "Babysitter",
+    "locality": "Sichey",
+    "verified": false,
+    "note": "Looks after toddlers and school pick-up, weekdays 9 to 5.",
+    "phone": "+910000000020",
+    "status": "approved"
+  },
+  {
+    "id": "sv11",
+    "name": "Tashi Auto Works",
+    "category": "Mechanics",
+    "trade": "Mechanic",
+    "locality": "Deorali",
+    "verified": true,
+    "note": "Cars and two-wheelers. Breakdown help on the Gangtok–Ranipool stretch.",
+    "phone": "+910000000021",
+    "status": "approved"
+  },
+  {
+    "id": "sv12",
+    "name": "Anil Pradhan",
+    "category": "Mechanics",
+    "trade": "Bike Mechanic",
+    "locality": "Tadong",
+    "verified": false,
+    "note": "Bullet and scooter servicing, home pick-up in Tadong.",
+    "phone": "+910000000022",
+    "status": "approved"
+  },
+  {
+    "id": "sv13",
+    "name": "Pema Tech Point",
+    "category": "Tech Repair",
+    "trade": "Tech Repair",
+    "locality": "MG Marg",
+    "verified": true,
+    "note": "Phone screens in an hour, laptop cleaning and data recovery.",
+    "phone": "+910000000023",
+    "status": "approved"
+  },
+  {
+    "id": "sv14",
+    "name": "Roshan Thapa",
+    "category": "Tech Repair",
+    "trade": "Computer Repair",
+    "locality": "Arithang",
+    "verified": false,
+    "note": "Home visits for Wi-Fi, printers and slow PCs.",
+    "phone": "+910000000024",
+    "status": "approved"
+  },
+  {
+    "id": "sv15",
+    "name": "Sonam Shifting Service",
+    "category": "Moving / Taxis",
+    "trade": "Moving",
+    "locality": "Vajra",
+    "verified": true,
+    "note": "Pick-up truck with two helpers. Used to narrow lanes and long stairs.",
+    "phone": "+910000000025",
+    "status": "approved"
+  },
+  {
+    "id": "sv16",
+    "name": "Deepak Taxi",
+    "category": "Moving / Taxis",
+    "trade": "Taxi",
+    "locality": "MG Marg",
+    "verified": false,
+    "note": "Bagdogra and NJP drops, local sightseeing. Clean WagonR.",
+    "phone": "+910000000026",
+    "status": "approved"
+  },
+  {
+    "id": "sv17",
+    "name": "Anjali Ma'am",
+    "category": "Tutors",
+    "trade": "Maths Tutor",
+    "locality": "Development Area",
+    "verified": true,
+    "note": "Maths and science, classes 8 to 12. Small groups of four.",
+    "phone": "+910000000027",
+    "status": "approved"
+  },
+  {
+    "id": "sv18",
+    "name": "Tshering Wangmo",
+    "category": "Tutors",
+    "trade": "English Tutor",
+    "locality": "Tadong",
+    "verified": false,
+    "note": "Spoken English and exam writing, evenings and Sundays.",
+    "phone": "+910000000028",
+    "status": "approved"
+  }
+]
