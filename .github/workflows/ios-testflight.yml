@@ -68,7 +68,7 @@ jobs:
         run: |
           # A copied value can carry a stray space or line break.
           APPLE_TEAM_ID=$(tr -d '[:space:]' <<< "$APPLE_TEAM_ID")
-          ASC_KEY_ID=$(tr -d '[:space:]' <<< "$ASC_KEY_ID")
+          ASC_KEY_ID=$(sed -E 's/^.*AuthKey_//; s/\.p8.*$//' <<< "$ASC_KEY_ID" | tr -d '[:space:]')
           ASC_ISSUER_ID=$(tr -d '[:space:]' <<< "$ASC_ISSUER_ID")
           KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
           trap 'rm -f "$KEY"' EXIT

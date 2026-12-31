@@ -2,7 +2,10 @@
 import { createPrivateKey, sign } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-const secret = (name) => (process.env[name] ?? '').trim();
+const raw = (name) => (process.env[name] ?? '').trim();
+// Accepts the bare Key ID or a file name such as AuthKey_AB12CD34EF.p8.
+const keyId = raw('ASC_KEY_ID').match(/(?<![A-Za-z0-9])[A-Z0-9]{10}(?![A-Za-z0-9])/)?.[0] ?? '';
+const secret = (name) => (name === 'ASC_KEY_ID' && keyId ? keyId : raw(name));
 const problems = [];
 const need = (name, ok, hint) => {
   if (!secret(name)) problems.push(`${name} is missing. ${hint}`);
@@ -10,7 +13,13 @@ const need = (name, ok, hint) => {
 };
 
 need('APPLE_TEAM_ID', (v) => /^[A-Z0-9]{10}$/.test(v), 'It should be 10 letters and numbers.');
-need('ASC_KEY_ID', (v) => /^[A-Z0-9]{10}$/.test(v), 'It should be the 10 letters and numbers on the key row.');
+need(
+  'ASC_KEY_ID',
+  (v) => /^[A-Z0-9]{10}$/.test(v),
+  `It should be the 10 letters and numbers on the key row. What is there now has ${raw('ASC_KEY_ID').length} characters` +
+    `${/[a-z]/.test(raw('ASC_KEY_ID')) ? ', some in small letters' : ''}${/\s/.test(raw('ASC_KEY_ID')) ? ', with spaces or line breaks' : ''}` +
+    `${/-/.test(raw('ASC_KEY_ID')) ? ', with dashes' : ''}.`,
+);
 need('ASC_ISSUER_ID', (v) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(v), 'It should be the long code with dashes above the list of keys.');
 
 let key;
