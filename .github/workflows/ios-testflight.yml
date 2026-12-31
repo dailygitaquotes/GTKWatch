@@ -13,9 +13,10 @@ concurrency:
 jobs:
   build:
     # Xcode 26.6. Expo SDK 58 needs 26.4 or newer. From April 2027 Apple needs Xcode 27:
-    # change this to xcode-27 then (those Macs were often fully booked in December 2026).
-    runs-on: macos-26
-    timeout-minutes: 60
+    # change this to xcode-27 then. The Apple-chip Macs (macos-26, xcode-27) build faster, but
+    # GitHub had none free in December 2026, so this uses an Intel Mac.
+    runs-on: macos-26-intel
+    timeout-minutes: 90
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
