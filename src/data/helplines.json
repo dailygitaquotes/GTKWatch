@@ -8,7 +8,11 @@
     "phone": "101"
   },
   {
-    "label": "Ambulance",
+    "label": "Ambulance (emergency)",
+    "phone": "108"
+  },
+  {
+    "label": "Ambulance (other)",
     "phone": "102"
   },
   {
