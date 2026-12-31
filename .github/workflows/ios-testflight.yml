@@ -22,23 +22,16 @@ jobs:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
     steps:
-      - name: Check that the Apple keys are set
-        env:
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: |
-          for name in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Missing secret: $name. Add it in Settings > Secrets and variables > Actions."
-              missing=1
-            fi
-          done
-          exit "${missing:-0}"
-
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
+
+      - name: Check the Apple keys
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: node scripts/check-apple-keys.mjs
 
       - run: npm ci
       - run: npm run typecheck
@@ -73,6 +66,10 @@ jobs:
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
+          # A copied value can carry a stray space or line break.
+          APPLE_TEAM_ID=$(tr -d '[:space:]' <<< "$APPLE_TEAM_ID")
+          ASC_KEY_ID=$(tr -d '[:space:]' <<< "$ASC_KEY_ID")
+          ASC_ISSUER_ID=$(tr -d '[:space:]' <<< "$ASC_ISSUER_ID")
           KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
           trap 'rm -f "$KEY"' EXIT
           (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$KEY")
