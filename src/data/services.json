@@ -8,7 +8,8 @@
     "verified": true,
     "note": "Leaks, geyser fitting and frozen pipes. Same-day visits before 4 PM.",
     "phone": "+910000000011",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv2",
@@ -19,7 +20,8 @@
     "verified": false,
     "note": "Bathroom fittings, water tanks and pump repair.",
     "phone": "+910000000012",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv3",
@@ -30,7 +32,8 @@
     "verified": true,
     "note": "House wiring, inverters and heaters. 12 years in Gangtok.",
     "phone": "+910000000013",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv4",
@@ -41,7 +44,8 @@
     "verified": false,
     "note": "Small jobs welcome: switches, fans and lights.",
     "phone": "+910000000014",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv5",
@@ -52,7 +56,8 @@
     "verified": true,
     "note": "Modular kitchens, wardrobes and door repair. Free measuring visit.",
     "phone": "+910000000015",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv6",
@@ -63,7 +68,8 @@
     "verified": false,
     "note": "Beds, shelves and window frames. Works with pine and ply.",
     "phone": "+910000000016",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv7",
@@ -74,7 +80,8 @@
     "verified": true,
     "note": "Interior and exterior painting, damp-proofing for monsoon walls.",
     "phone": "+910000000017",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv8",
@@ -85,7 +92,8 @@
     "verified": false,
     "note": "Single rooms from one day. Brings own ladders and covers.",
     "phone": "+910000000018",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv9",
@@ -96,7 +104,8 @@
     "verified": true,
     "note": "Cooking and cleaning, mornings only. References available.",
     "phone": "+910000000019",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv10",
@@ -107,7 +116,8 @@
     "verified": false,
     "note": "Looks after toddlers and school pick-up, weekdays 9 to 5.",
     "phone": "+910000000020",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv11",
@@ -118,7 +128,8 @@
     "verified": true,
     "note": "Cars and two-wheelers. Breakdown help on the Gangtok–Ranipool stretch.",
     "phone": "+910000000021",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv12",
@@ -129,7 +140,8 @@
     "verified": false,
     "note": "Bullet and scooter servicing, home pick-up in Tadong.",
     "phone": "+910000000022",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv13",
@@ -140,7 +152,8 @@
     "verified": true,
     "note": "Phone screens in an hour, laptop cleaning and data recovery.",
     "phone": "+910000000023",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv14",
@@ -151,7 +164,8 @@
     "verified": false,
     "note": "Home visits for Wi-Fi, printers and slow PCs.",
     "phone": "+910000000024",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv15",
@@ -162,7 +176,8 @@
     "verified": true,
     "note": "Pick-up truck with two helpers. Used to narrow lanes and long stairs.",
     "phone": "+910000000025",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv16",
@@ -173,7 +188,8 @@
     "verified": false,
     "note": "Bagdogra and NJP drops, local sightseeing. Clean WagonR.",
     "phone": "+910000000026",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv17",
@@ -184,7 +200,8 @@
     "verified": true,
     "note": "Maths and science, classes 8 to 12. Small groups of four.",
     "phone": "+910000000027",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "sv18",
@@ -195,6 +212,7 @@
     "verified": false,
     "note": "Spoken English and exam writing, evenings and Sundays.",
     "phone": "+910000000028",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   }
 ]

@@ -47,19 +47,11 @@ export function resolveStatus(
 ): { level: ShownLevel; note: string; closure: string | null } {
   const closure = status.plannedClosure ? describeClosure(status.plannedClosure, now) : null;
   if (closure?.active) return { level: 'Blocked', note: closure.text, closure: null };
-  if (status.updatedMinutesAgo >= staleHours * 60) {
+  if (!status.updatedAt) {
+    return { level: 'Not updated', note: 'No information yet', closure: closure?.text ?? null };
+  }
+  if (now - Date.parse(status.updatedAt) >= staleHours * 60 * 60 * 1000) {
     return { level: 'Not updated', note: `Please check. Last known: ${status.level}`, closure: closure?.text ?? null };
   }
   return { level: status.level, note: status.note, closure: closure?.text ?? null };
-}
-
-/** Sample data only: moves a closure to its next run, so the preview always has one. */
-export function moveToNextRun(c: PlannedClosure, now: number): PlannedClosure {
-  const end = Date.parse(c.endsAt);
-  const shift = Math.ceil((now - end + 1) / DAY_MS) * DAY_MS;
-  return {
-    ...c,
-    startsAt: new Date(Date.parse(c.startsAt) + shift).toISOString(),
-    endsAt: new Date(end + shift).toISOString(),
-  };
 }

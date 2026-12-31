@@ -28,22 +28,25 @@ If Expo Go says the project needs a different SDK, update Expo Go from the store
 | `src/utils/storage.ts` | Everything saved on the phone |
 | `src/types/` | Types, plus the lists of localities and categories |
 | `src/theme.ts` | Colours and spacing |
-| `src/config.ts` | Sample-data switch, Official Updates link, 30-day rent limit |
+| `src/config.ts` | Official Updates link, 30-day rent limit |
 
 ## Before real people use it
 
-1. Replace the sample listings in `src/data/`. Every name is invented, and the phone
-   numbers (`+91 00000 000xx`) are deliberately invalid so nobody gets a stray call.
-2. Set `SAMPLE_DATA` to `false` in `src/config.ts`. This removes the "sample" notes.
+1. Replace the listings marked `"sample": true` in `src/data/`. They show a "Sample" label.
+   The names are invented and the phone numbers are deliberately invalid.
+2. For real posts in `civic.json`, set `postedAt`, `expiresAt`, `sourceName` and `sourceUrl`.
+   Write a short line of your own and link to the source. Do not copy articles or posts
+   from Facebook groups. Leave out `sample`.
 3. Submissions and NH10 reports stay on the phone that made them. Approving them, and
    showing them to other people, needs a backend.
 
 ## Updating NH10
 
-Edit `src/data/nh10_status.json`. For a planned closure, set `stretch`, `startsAt` and `endsAt`
-(for example `2026-12-31T20:00:00+05:30`). It shows as a line under NH10, turns the pill to
-"Blocked" while it is on, and disappears when it ends. Remove `plannedClosure` if there is none.
-While `SAMPLE_DATA` is `true`, the sample closure repeats every night.
+Edit `src/data/nh10_status.json`: set `level`, `note` and `updatedAt`
+(for example `2026-12-31T16:30:00+05:30`). For a planned closure, set `stretch`, `startsAt` and `endsAt`
+(same date style). It shows as a line under NH10, turns the pill to
+"Blocked" while it is on, and disappears when it ends. Use `null` if there is none. With no update for 12 hours, the pill
+shows "Not updated".
 
 ## Test on iPhone with TestFlight
 

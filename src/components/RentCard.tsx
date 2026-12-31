@@ -4,6 +4,7 @@ import { colors, space } from '../theme';
 import type { RentListing } from '../types';
 import { formatDaysAgo, formatRupees } from '../utils/format';
 import { CallWhatsAppRow } from './ActionButtons';
+import { SampleBadge } from './Badge';
 import { BookmarkButton } from './BookmarkButton';
 import { Card } from './Card';
 import { MetaRow } from './MetaRow';
@@ -22,6 +23,7 @@ export function RentCard({ listing }: { listing: RentListing }) {
           {formatRupees(listing.pricePerMonth)}
           <Text style={styles.per}> / month</Text>
         </Text>
+        <SampleBadge show={listing.sample} />
         <BookmarkButton kind="rent" id={listing.id} name={listing.title} />
       </View>
       <Text style={styles.title}>{listing.title}</Text>
@@ -43,8 +45,8 @@ export function RentCard({ listing }: { listing: RentListing }) {
 }
 
 const styles = StyleSheet.create({
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  price: { fontSize: 19, fontWeight: '800', color: colors.slate },
+  top: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  price: { flex: 1, fontSize: 19, fontWeight: '800', color: colors.slate },
   per: { fontSize: 13, fontWeight: '500', color: colors.textMuted },
   title: { fontSize: 15, fontWeight: '600', color: colors.slate },
   facts: { fontSize: 13, fontWeight: '600', color: colors.textMuted, marginTop: 2 },

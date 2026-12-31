@@ -3,7 +3,7 @@ import { colors, space } from '../theme';
 import type { Business } from '../types';
 import { callNumber, openInstagram, openWhatsApp } from '../utils/actions';
 import { ActionButton } from './ActionButtons';
-import { Badge } from './Badge';
+import { SampleBadge } from './Badge';
 import { BookmarkButton } from './BookmarkButton';
 import { Card } from './Card';
 import { MetaRow } from './MetaRow';
@@ -22,6 +22,7 @@ export function BusinessCard({ business }: { business: Business }) {
       <View style={styles.body}>
         <View style={styles.top}>
           <Text style={styles.name}>{business.name}</Text>
+          <SampleBadge show={business.sample} />
           <BookmarkButton kind="business" id={business.id} name={business.name} />
         </View>
         <Text style={styles.pitch}>{business.pitch}</Text>

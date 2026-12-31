@@ -12,6 +12,7 @@ const TONES = {
   alert: { bg: colors.red, fg: '#FFFFFF', icon: '#FFFFFF' },
   blue: { bg: colors.blueTint, fg: colors.blueText, icon: colors.blueText },
   slate: { bg: colors.slateTint, fg: colors.slate, icon: colors.slate },
+  sample: { bg: '#475569', fg: '#FFFFFF', icon: '#FFFFFF' },
 } as const;
 export type Tone = keyof typeof TONES;
 
@@ -31,6 +32,11 @@ export function Badge({ label, tone = 'slate', icon, alone }: BadgeProps) {
       <Text style={[styles.text, { color: t.fg }]}>{label}</Text>
     </View>
   );
+}
+
+/** Marks a made-up listing, so nobody takes it for a real one. */
+export function SampleBadge({ show }: { show?: boolean }) {
+  return show ? <Badge label="Sample" tone="sample" /> : null;
 }
 
 const styles = StyleSheet.create({

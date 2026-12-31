@@ -11,7 +11,8 @@
     "parking": "No parking",
     "daysAgo": 1,
     "phone": "+910000000029",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn2",
@@ -25,7 +26,8 @@
     "parking": "Two-wheeler only",
     "daysAgo": 4,
     "phone": "+910000000030",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn3",
@@ -39,7 +41,8 @@
     "parking": "No parking",
     "daysAgo": 12,
     "phone": "+910000000031",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn4",
@@ -53,7 +56,8 @@
     "parking": "Street parking",
     "daysAgo": 2,
     "phone": "+910000000032",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn5",
@@ -67,7 +71,8 @@
     "parking": "No parking",
     "daysAgo": 9,
     "phone": "+910000000033",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn6",
@@ -81,7 +86,8 @@
     "parking": "1 car covered",
     "daysAgo": 3,
     "phone": "+910000000034",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn7",
@@ -95,7 +101,8 @@
     "parking": "1 car open",
     "daysAgo": 15,
     "phone": "+910000000035",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn8",
@@ -109,7 +116,8 @@
     "parking": "Shared parking",
     "daysAgo": 21,
     "phone": "+910000000036",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn9",
@@ -123,7 +131,8 @@
     "parking": "2 cars covered",
     "daysAgo": 6,
     "phone": "+910000000037",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn10",
@@ -137,7 +146,8 @@
     "parking": "1 car open",
     "daysAgo": 26,
     "phone": "+910000000038",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn11",
@@ -151,7 +161,8 @@
     "parking": "No parking, foot traffic only",
     "daysAgo": 5,
     "phone": "+910000000039",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn12",
@@ -165,7 +176,8 @@
     "parking": "Loading space only",
     "daysAgo": 18,
     "phone": "+910000000040",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn13",
@@ -179,7 +191,8 @@
     "parking": "1 car, gate locked at 10 PM",
     "daysAgo": 7,
     "phone": "+910000000041",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "rn14",
@@ -193,6 +206,7 @@
     "parking": "2 cars, wide entry",
     "daysAgo": 11,
     "phone": "+910000000042",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   }
 ]

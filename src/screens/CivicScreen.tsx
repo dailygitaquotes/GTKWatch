@@ -3,11 +3,12 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import { ChipBar, LocalityBar } from '../components/ChipBar';
 import { CivicCard } from '../components/CivicCard';
 import { EmptyState } from '../components/EmptyState';
+import { HelplineCard, LocalPagesCard } from '../components/QuickListCard';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { StatusStrip } from '../components/StatusStrip';
 import { useApp } from '../context/AppContext';
-import { civicPosts, getWeeklySpotlight, nh10Status, utilityStatus } from '../data';
+import { getCivicPosts, getWeeklySpotlight, nh10Status, utilityStatus } from '../data';
 import { colors, space } from '../theme';
 import { CITY_WIDE, CIVIC_CATEGORIES } from '../types';
 import type { CivicCategory } from '../types';
@@ -22,7 +23,7 @@ export function CivicScreen() {
 
   const posts = useMemo(
     () =>
-      civicPosts.filter(
+      getCivicPosts().filter(
         (p) =>
           (filter === 'All' || p.category === filter) &&
           (locality === 'All' || p.locality === locality || p.locality === CITY_WIDE),
@@ -46,6 +47,12 @@ export function CivicScreen() {
           <View style={styles.header}>
             <View style={styles.item}>
               <StatusStrip nh10={nh10Status} utilities={utilityStatus} />
+            </View>
+            <View style={styles.item}>
+              <HelplineCard />
+            </View>
+            <View style={styles.item}>
+              <LocalPagesCard />
             </View>
             {featured ? (
               <View style={styles.item}>

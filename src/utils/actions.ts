@@ -1,5 +1,4 @@
 import { Linking, Platform, Share } from 'react-native';
-import { SAMPLE_DATA } from '../config';
 import type { CivicPost } from '../types';
 import { notify } from './dialog';
 
@@ -34,8 +33,9 @@ export async function sharePost(post: CivicPost) {
     '',
     post.description,
     ...(post.phone ? ['', `Contact: ${post.phone}`] : []),
+    ...(post.sourceUrl ? ['', `More: ${post.sourceUrl}`] : []),
     '',
-    SAMPLE_DATA ? 'Shared from GTK Watch (sample post, not a real notice)' : 'Shared from GTK Watch',
+    post.sample ? 'Shared from GTK Watch (sample post, not a real notice)' : 'Shared from GTK Watch',
   ].join('\n');
 
   // Many desktop browsers have no share menu, so use WhatsApp there.

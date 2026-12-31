@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { colors, space } from '../theme';
 import type { Service } from '../types';
 import { CallWhatsAppRow } from './ActionButtons';
-import { Badge } from './Badge';
+import { Badge, SampleBadge } from './Badge';
 import { BookmarkButton } from './BookmarkButton';
 import { Card } from './Card';
 
@@ -11,6 +11,7 @@ export function ServiceCard({ service }: { service: Service }) {
     <Card>
       <View style={styles.top}>
         <Text style={styles.name}>{service.name}</Text>
+        <SampleBadge show={service.sample} />
         {service.verified ? <Badge label="Verified" tone="gold" icon="shield-checkmark" /> : null}
         <BookmarkButton kind="service" id={service.id} name={service.name} />
       </View>

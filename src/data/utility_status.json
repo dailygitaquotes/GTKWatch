@@ -2,15 +2,15 @@
   {
     "id": "power",
     "label": "Power",
-    "level": "Alert",
-    "note": "Tadong off, 10 AM – 1 PM",
-    "updatedMinutesAgo": 130
+    "level": "Clear",
+    "note": "",
+    "updatedAt": null
   },
   {
     "id": "water",
     "label": "Water",
     "level": "Clear",
-    "note": "Normal supply in all areas",
-    "updatedMinutesAgo": 190
+    "note": "",
+    "updatedAt": null
   }
 ]

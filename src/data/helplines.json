@@ -1,0 +1,30 @@
+[
+  {
+    "label": "Any emergency",
+    "phone": "112"
+  },
+  {
+    "label": "Fire",
+    "phone": "101"
+  },
+  {
+    "label": "Ambulance",
+    "phone": "102"
+  },
+  {
+    "label": "Women",
+    "phone": "181"
+  },
+  {
+    "label": "Child",
+    "phone": "1098"
+  },
+  {
+    "label": "Cyber fraud",
+    "phone": "1930"
+  },
+  {
+    "label": "Gangtok disaster centre",
+    "phone": "03592284444"
+  }
+]

@@ -8,7 +8,8 @@
     "hours": "Order a day ahead · 8 AM – 6 PM",
     "phone": "+910000000043",
     "instagram": "gtkwatch.sample",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "bz2",
@@ -19,7 +20,8 @@
     "hours": "Mon – Sat · 11 AM – 8 PM",
     "tag": "New Launch",
     "phone": "+910000000044",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "bz3",
@@ -31,7 +33,8 @@
     "tag": "Pop-Up",
     "phone": "+910000000045",
     "instagram": "gtkwatch.sample",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "bz4",
@@ -42,7 +45,8 @@
     "hours": "Tue – Sun · 10 AM – 5 PM",
     "phone": "+910000000046",
     "instagram": "gtkwatch.sample",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "bz5",
@@ -53,7 +57,8 @@
     "hours": "Daily · 9 AM – 9 PM",
     "phone": "+910000000047",
     "instagram": "gtkwatch.sample",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "bz6",
@@ -64,7 +69,8 @@
     "hours": "Check-in from 12 PM",
     "phone": "+910000000048",
     "instagram": "gtkwatch.sample",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "bz7",
@@ -76,7 +82,8 @@
     "tag": "New Launch",
     "phone": "+910000000049",
     "instagram": "gtkwatch.sample",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "bz8",
@@ -87,7 +94,8 @@
     "hours": "Weekends · 8 AM and 2 PM",
     "phone": "+910000000050",
     "instagram": "gtkwatch.sample",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "bz9",
@@ -98,7 +106,8 @@
     "hours": "By appointment",
     "phone": "+910000000051",
     "instagram": "gtkwatch.sample",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "bz10",
@@ -109,7 +118,8 @@
     "hours": "Mon – Fri · 10 AM – 6 PM",
     "phone": "+910000000052",
     "instagram": "gtkwatch.sample",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   },
   {
     "id": "bz11",
@@ -120,6 +130,7 @@
     "hours": "Daily · 9 AM – 5 PM",
     "tag": "Pop-Up",
     "phone": "+910000000053",
-    "status": "approved"
+    "status": "approved",
+    "sample": true
   }
 ]

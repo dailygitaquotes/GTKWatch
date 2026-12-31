@@ -1,26 +1,33 @@
-import { RENT_EXPIRY_DAYS, SAMPLE_DATA } from '../config';
-import type { Business, CivicPost, RentListing, Service, ModerationStatus, Spotlight, TownStatus, UtilityStatus } from '../types';
-import { moveToNextRun } from '../utils/townStatus';
+import { RENT_EXPIRY_DAYS } from '../config';
+import type { Business, CivicPost, Helpline, RentListing, Service, ModerationStatus, Spotlight, TownStatus, UtilityStatus } from '../types';
+import { minutesSince } from '../utils/format';
 import civicJson from './civic.json';
 import entrepreneursJson from './entrepreneurs.json';
+import helplinesJson from './helplines.json';
 import rentJson from './rent.json';
 import servicesJson from './services.json';
 import spotlightJson from './spotlight.json';
+import localPagesJson from './local_pages.json';
 import nh10Json from './nh10_status.json';
 import utilityJson from './utility_status.json';
 
 // The only place that reads the JSON. Swap these for API calls later.
 const isApproved = (row: { status: ModerationStatus }) => row.status === 'approved';
 
-const nh10Row = nh10Json as TownStatus;
-export const nh10Status: TownStatus =
-  SAMPLE_DATA && nh10Row.plannedClosure
-    ? { ...nh10Row, plannedClosure: moveToNextRun(nh10Row.plannedClosure, Date.now()) }
-    : nh10Row;
+export const nh10Status = nh10Json as TownStatus;
 export const utilityStatus = utilityJson as UtilityStatus[];
-export const civicPosts = (civicJson as CivicPost[])
-  .filter(isApproved)
-  .sort((a, b) => a.minutesAgo - b.minutesAgo);
+export const localPages: { label: string; url: string }[] = localPagesJson;
+export const helplines = helplinesJson as Helpline[];
+
+/** Age in minutes, for both dated posts and samples. */
+export const postAge = (p: CivicPost) => (p.postedAt ? minutesSince(p.postedAt) : (p.minutesAgo ?? 0));
+
+/** Real posts first, newest at the top. Expired ones are left out. */
+export const getCivicPosts = (now = Date.now()): CivicPost[] =>
+  (civicJson as CivicPost[])
+    .filter((p) => isApproved(p) && (!p.expiresAt || Date.parse(p.expiresAt) > now))
+    .sort((a, b) => Number(!!a.sample) - Number(!!b.sample) || postAge(a) - postAge(b));
+
 export const services = (servicesJson as Service[]).filter(isApproved);
 export const rentListings = (rentJson as RentListing[])
   .filter((r) => isApproved(r) && r.daysAgo < RENT_EXPIRY_DAYS)

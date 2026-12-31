@@ -32,8 +32,9 @@ export interface TownStatus {
   id: 'nh10_status' | 'power' | 'water';
   level: StatusLevel;
   note: string;
-  updatedMinutesAgo: number;
-  plannedClosure?: PlannedClosure;
+  /** null until someone enters a real update. The app then shows "Not updated". */
+  updatedAt: string | null;
+  plannedClosure?: PlannedClosure | null;
 }
 export interface UtilityStatus extends TownStatus {
   label: string;
@@ -53,7 +54,7 @@ export interface Nh10Report {
   status: ModerationStatus;
 }
 
-export const CIVIC_CATEGORIES = ['Alerts', 'Lost & Found', 'Blood / Emergency', 'Events'] as const;
+export const CIVIC_CATEGORIES = ['Alerts', 'Lost & Found', 'Blood / Emergency', 'Events', 'Jobs'] as const;
 export type CivicCategory = (typeof CIVIC_CATEGORIES)[number];
 
 export interface CivicPost {
@@ -62,10 +63,22 @@ export interface CivicPost {
   title: string;
   description: string;
   locality: PostLocality;
-  /** Sample data stores age, not a date, so it never looks stale. */
-  minutesAgo: number;
+  /** Real posts have a date. Samples store an age instead, so they never look old. */
+  postedAt?: string;
+  minutesAgo?: number;
+  /** The post disappears after this time. */
+  expiresAt?: string;
   phone?: string;
+  /** Where the news came from. Write our own short line and link to the original. */
+  sourceName?: string;
+  sourceUrl?: string;
+  sample?: boolean;
   status: ModerationStatus;
+}
+
+export interface Helpline {
+  label: string;
+  phone: string;
 }
 
 // ---------- Services ----------
@@ -92,6 +105,7 @@ export interface Service {
   verified: boolean;
   note: string;
   phone: string;
+  sample?: boolean;
   status: ModerationStatus;
 }
 
@@ -112,6 +126,7 @@ export interface RentListing {
   parking: string;
   daysAgo: number;
   phone: string;
+  sample?: boolean;
   status: ModerationStatus;
 }
 
@@ -136,6 +151,7 @@ export interface Business {
   phone: string;
   /** Instagram handle without the @ */
   instagram?: string;
+  sample?: boolean;
   status: ModerationStatus;
 }
 

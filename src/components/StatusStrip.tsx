@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { OFFICIAL_UPDATES_URL, SAMPLE_DATA, STATUS_STALE_HOURS } from '../config';
+import { OFFICIAL_UPDATES_URL, STATUS_STALE_HOURS } from '../config';
 import { useApp } from '../context/AppContext';
 import { colors, radius, space } from '../theme';
 import type { TownStatus, UtilityStatus } from '../types';
@@ -66,9 +66,6 @@ export function StatusStrip({ nh10, utilities }: { nh10: TownStatus; utilities: 
           <StatusRow label={u.label} status={u} now={now} />
         </View>
       ))}
-      {SAMPLE_DATA ? (
-        <Text style={[styles.sample, styles.divider]}>Sample data only. This is not live information.</Text>
-      ) : null}
       <Nh10ReportModal visible={reporting} onClose={() => setReporting(false)} />
     </View>
   );
@@ -93,9 +90,11 @@ function StatusRow({ label, status, now }: { label: string; status: TownStatus; 
       <View style={styles.texts}>
         <Text style={styles.label}>
           {label}
-          <Text style={styles.updated}>
-            {'  '}Updated {formatMinutesAgo(status.updatedMinutesAgo).toLowerCase()}
-          </Text>
+          {status.updatedAt ? (
+            <Text style={styles.updated}>
+              {'  '}Updated {formatMinutesAgo(minutesSince(status.updatedAt)).toLowerCase()}
+            </Text>
+          ) : null}
         </Text>
         <Text style={styles.note}>{shown.note}</Text>
         {shown.closure ? <Text style={styles.closure}>{shown.closure}</Text> : null}
@@ -131,5 +130,4 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.7 },
   buttonText: { fontSize: 13, fontWeight: '700', color: '#FFFFFF' },
   reportText: { color: colors.slate },
-  sample: { fontSize: 12, color: '#B6C2D1', paddingVertical: 6 },
 });
