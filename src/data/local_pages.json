@@ -1,34 +1,6 @@
 [
-  {
-    "label": "Government: public notices",
-    "url": "https://ipr.sikkim.gov.in/"
-  },
-  {
-    "label": "Our partner: Sikkim Express",
-    "url": "https://sikkimexpress.com/"
-  },
-  {
-    "label": "News: The Voice of Sikkim",
-    "url": "https://www.facebook.com/thevoiceofsikkim/"
-  },
-  {
-    "label": "News: Sikkim Chronicle",
-    "url": "https://www.facebook.com/thesikkimchronicle"
-  },
-  {
-    "label": "Roads: Sikkim Police",
-    "url": "https://www.facebook.com/IT-Cell-Communications-Computers-Sikkim-Police-HQ-102672968891646/"
-  },
-  {
-    "label": "Roads: NHIDCL (NH10)",
-    "url": "https://www.facebook.com/nhidcl"
-  },
-  {
-    "label": "Rent: EasyShelter",
-    "url": "https://www.facebook.com/easyshelter/"
-  },
-  {
-    "label": "Rent: Room Rent Gangtok",
-    "url": "https://www.facebook.com/Neo6135"
-  }
+  { "label": "Government: public notices", "url": "https://ipr.sikkim.gov.in/" },
+  { "label": "Government: Sikkim Police", "url": "https://police.sikkim.gov.in/" },
+  { "label": "Government: NHIDCL (NH10)", "url": "https://www.nhidcl.com/en/micro-site/sikkim" },
+  { "label": "Our partner: Sikkim Express", "url": "https://sikkimexpress.com/" }
 ]
