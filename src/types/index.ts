@@ -85,6 +85,15 @@ export interface Holiday {
   restricted?: boolean;
 }
 
+/** A headline from the Sikkim Express feed. */
+export interface NewsItem {
+  id: string;
+  title: string;
+  url: string;
+  image: string;
+  publishedAt: string;
+}
+
 export interface Helpline {
   label: string;
   phone: string;

@@ -62,6 +62,12 @@ Say yes when it offers to create the project and to manage your Apple certificat
 about Git, install Git and say yes. The app ID is `com.gtkwatch.app` (in `app.json`). It cannot
 be changed after the first upload to Apple, so change it before then if you want another.
 
+## Sikkim Express
+
+The Civic tab loads headlines from the paper's public feed (`SIKKIM_EXPRESS` in `src/config.ts`),
+with the paper's permission. Keep a copy of that permission in writing. The app shows only the
+headline, photo, date and credit, and every tap opens the article on their website.
+
 ## Adding Supabase or Firebase later
 
 Each JSON file matches one table. Every listing has a `status` of `pending`, `approved` or

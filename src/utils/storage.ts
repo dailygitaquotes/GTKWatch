@@ -1,10 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Nh10Report, Submission, SubmissionDraft } from '../types';
+import type { NewsItem, Nh10Report, Submission, SubmissionDraft } from '../types';
 
 const KEYS = {
   bookmarks: 'gtkwatch:bookmarks:v1',
   nh10Reports: 'gtkwatch:nh10-reports:v1',
   submissions: 'gtkwatch:submissions:v1',
+  news: 'gtkwatch:sikkim-express:v1',
   draft: 'gtkwatch:draft:v1',
 };
 
@@ -30,6 +31,10 @@ export const saveNh10Reports = (list: Nh10Report[]) => write(KEYS.nh10Reports, l
 
 export const loadSubmissions = () => read<Submission[]>(KEYS.submissions, []);
 export const saveSubmissions = (list: Submission[]) => write(KEYS.submissions, list);
+
+/** Last headlines, so they can be read without internet. */
+export const loadNews = () => read<NewsItem[]>(KEYS.news, []);
+export const saveNews = (list: NewsItem[]) => write(KEYS.news, list);
 
 export const loadDraft = () => read<SubmissionDraft | null>(KEYS.draft, null);
 export const saveDraft = (draft: SubmissionDraft) => write(KEYS.draft, draft);

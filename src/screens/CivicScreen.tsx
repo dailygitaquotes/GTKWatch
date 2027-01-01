@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { ChipBar, LocalityBar } from '../components/ChipBar';
 import { CalendarCard } from '../components/CalendarCard';
 import { CivicCard } from '../components/CivicCard';
 import { EmptyState } from '../components/EmptyState';
 import { HelplineCard, LocalPagesCard } from '../components/QuickListCard';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { SikkimExpressCard } from '../components/SikkimExpressCard';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { StatusStrip } from '../components/StatusStrip';
 import { useApp } from '../context/AppContext';
@@ -13,6 +14,7 @@ import { getCivicPosts, getWeeklySpotlight, nh10Status, utilityStatus } from '..
 import { colors, space } from '../theme';
 import { CITY_WIDE, CIVIC_CATEGORIES } from '../types';
 import type { CivicCategory } from '../types';
+import { useSikkimExpress } from '../utils/sikkimExpress';
 
 type Filter = 'All' | CivicCategory;
 const FILTERS: Filter[] = ['All', ...CIVIC_CATEGORIES];
@@ -20,6 +22,8 @@ const FILTERS: Filter[] = ['All', ...CIVIC_CATEGORIES];
 export function CivicScreen() {
   const { locality, setLocality } = useApp();
   const [filter, setFilter] = useState<Filter>('All');
+  const news = useSikkimExpress();
+  const [pulled, setPulled] = useState(false);
   const featured = getWeeklySpotlight();
 
   const posts = useMemo(
@@ -38,6 +42,16 @@ export function CivicScreen() {
       <FlatList
         data={posts}
         keyExtractor={(p) => p.id}
+        refreshControl={
+          <RefreshControl
+            refreshing={pulled}
+            onRefresh={async () => {
+              setPulled(true);
+              await news.refresh();
+              setPulled(false);
+            }}
+          />
+        }
         renderItem={({ item }) => (
           <View style={styles.item}>
             <CivicCard post={item} />
@@ -57,6 +71,9 @@ export function CivicScreen() {
             </View>
             <View style={styles.item}>
               <LocalPagesCard />
+            </View>
+            <View style={styles.item}>
+              <SikkimExpressCard items={news.items} status={news.status} />
             </View>
             {featured ? (
               <View style={styles.item}>
