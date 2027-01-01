@@ -29,20 +29,29 @@ function cleanText(raw: string): string {
 /** Only addresses on Sikkim Express's own site are ever opened or loaded. */
 const ownAddress = (url: string) => (/^https:\/\/(www\.)?sikkimexpress\.com\//.test(url) ? url : '');
 
+/**
+ * When the story really went online. The paper often sets publishedDate (Indian
+ * time) to the next day's edition, so the earlier of that and updatedDate (UTC) is used.
+ */
+function postedAt(published: string, updated: string): string {
+  const iso = (value: string, zone: string) =>
+    /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(value) ? Date.parse(`${value.replace(' ', 'T')}${zone}`) : NaN;
+  const times = [iso(published, '+05:30'), iso(updated, 'Z')].filter((t) => !Number.isNaN(t));
+  return times.length ? new Date(Math.min(...times)).toISOString() : '';
+}
+
 /** Takes the headline, picture, date and link. The article text is left on their site. */
 export function parseFeed(xml: string): NewsItem[] {
   const field = (item: string, tag: string) => item.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`))?.[1] ?? '';
   return (xml.match(/<item>[\s\S]*?<\/item>/g) ?? [])
     .map((raw) => {
       const item = raw.replace(/<description>[\s\S]*?<\/description>/, '');
-      const date = field(item, 'publishedDate').trim();
       return {
         id: field(item, 'uniqueId').trim(),
         title: cleanText(field(item, 'title')),
         url: ownAddress(cleanText(field(item, 'link'))),
         image: ownAddress(cleanText(field(item, 'thumbimage'))),
-        // The feed gives Indian time without saying so.
-        publishedAt: /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(date) ? `${date.replace(' ', 'T')}+05:30` : '',
+        publishedAt: postedAt(field(item, 'publishedDate').trim(), field(item, 'updatedDate').trim()),
       };
     })
     .filter((n) => n.id && n.title && n.url)
@@ -67,6 +76,7 @@ async function fetchNews(): Promise<NewsItem[]> {
 export function useSikkimExpress() {
   const [items, setItems] = useState<NewsItem[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const [checkedAt, setCheckedAt] = useState(0);
   const lastFetch = useRef(0);
   const busy = useRef(false);
 
@@ -77,6 +87,7 @@ export function useSikkimExpress() {
     try {
       const fresh = await fetchNews();
       lastFetch.current = Date.now();
+      setCheckedAt(Date.now());
       setItems(fresh);
       setStatus('ready');
       saveNews(fresh).catch(() => {}); // only a copy for offline reading
@@ -96,5 +107,5 @@ export function useSikkimExpress() {
     return () => sub.remove();
   }, [refresh]);
 
-  return { items, status, refresh };
+  return { items, status, checkedAt, refresh };
 }

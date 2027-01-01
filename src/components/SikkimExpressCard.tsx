@@ -15,11 +15,25 @@ function dayLabel(publishedAt: string): string {
   if (Number.isNaN(time)) return '';
   const istDay = (ms: number) => Math.floor((ms + 5.5 * 60 * 60 * 1000) / DAY_MS);
   const days = istDay(Date.now()) - istDay(time);
-  if (days <= 0) return 'Today'; // the paper dates some stories a few hours ahead
+  if (days <= 0) return 'Today';
   return days === 1 ? 'Yesterday' : `${days} days ago`;
 }
 
-export function SikkimExpressCard({ items, status }: { items: NewsItem[]; status: 'loading' | 'ready' | 'failed' }) {
+/** "11:12 PM" in Indian time. */
+function clock(ms: number): string {
+  const d = new Date(ms + 5.5 * 60 * 60 * 1000);
+  const h = d.getUTCHours();
+  return `${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+}
+
+interface Props {
+  items: NewsItem[];
+  status: 'loading' | 'ready' | 'failed';
+  /** When the feed last loaded, or 0. */
+  checkedAt: number;
+}
+
+export function SikkimExpressCard({ items, status, checkedAt }: Props) {
   const [all, setAll] = useState(false);
   const shown = all ? items : items.slice(0, SHORT);
   return (
@@ -29,6 +43,7 @@ export function SikkimExpressCard({ items, status }: { items: NewsItem[]; status
           Sikkim Express news
         </Text>
         <Text style={styles.credit}>Credit: Sikkim Express, used with permission</Text>
+        {checkedAt ? <Text style={styles.credit}>Last checked {clock(checkedAt)}. Pull down to check again.</Text> : null}
       </View>
 
       {shown.map((n) => (

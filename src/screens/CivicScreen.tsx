@@ -73,7 +73,7 @@ export function CivicScreen() {
               <LocalPagesCard />
             </View>
             <View style={styles.item}>
-              <SikkimExpressCard items={news.items} status={news.status} />
+              <SikkimExpressCard items={news.items} status={news.status} checkedAt={news.checkedAt} />
             </View>
             {featured ? (
               <View style={styles.item}>
