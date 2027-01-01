@@ -19,7 +19,8 @@ export const nh10Status = nh10Json as TownStatus;
 export const utilityStatus = utilityJson as UtilityStatus[];
 export const localPages: { label: string; url: string }[] = localPagesJson;
 /**
- * Sikkim Home Department notification 07/Home/2026, 13 October 2026.
+ * Sikkim Home Department notification 107/Home/2026, 13 October 2026.
+ * It covers 2027 and the first days of January 2028.
  * Add next year's dates to holidays.json when the new almanac comes out.
  */
 export const holidays = holidaysJson as Holiday[];

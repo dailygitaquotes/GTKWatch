@@ -38,7 +38,7 @@ export function CalendarCard() {
           <Text style={styles.headTitle}>Government holidays</Text>
           {next ? (
             <Text style={styles.next}>
-              Next: {next.name}, {dateLabel(next)}
+              {next.date <= today() ? 'Today' : 'Next'}: {next.name}, {dateLabel(next)}
             </Text>
           ) : null}
         </View>
@@ -54,9 +54,9 @@ export function CalendarCard() {
 function Calendar({ onClose }: { onClose: () => void }) {
   const insets = useSafeAreaInsets();
   const now = today();
-  // Months are "YYYY-MM". Only years that have holiday data can be opened.
+  // Months are "YYYY-MM". Only months covered by the government list can be opened.
   const first = `${holidays[0]?.date.slice(0, 4)}-01`;
-  const last = `${holidays.at(-1)?.date.slice(0, 4)}-12`;
+  const last = holidays.at(-1)?.date.slice(0, 7) ?? first;
   const current = now.slice(0, 7);
   const [month, setMonth] = useState(current < first ? first : current > last ? last : current);
 
@@ -75,6 +75,10 @@ function Calendar({ onClose }: { onClose: () => void }) {
     ...Array.from({ length: count }, (_, i) => i + 1),
   ];
   while (cells.length % 7) cells.push(null);
+
+  // The notice also closes offices on every second and fourth Saturday of its year.
+  const firstSaturday = 7 - blanks;
+  const closedSaturdays = month.slice(0, 4) === first.slice(0, 4) ? [firstSaturday + 7, firstSaturday + 21] : [];
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top + space.sm }]}>
@@ -106,17 +110,19 @@ function Calendar({ onClose }: { onClose: () => void }) {
               const date = day ? `${month}-${String(day).padStart(2, '0')}` : '';
               const holiday = day ? inMonth.find((h) => h.date <= date && date <= lastDay(h)) : undefined;
               const full = holiday && !holiday.restricted;
+              const saturday = !!day && closedSaturdays.includes(day);
               return (
                 <View key={i} style={styles.cell}>
                   {day ? (
                     <View
                       accessible
-                      accessibilityLabel={`${day} ${MONTHS[index]}${holiday ? `, ${holiday.name}` : ''}`}
+                      accessibilityLabel={`${day} ${MONTHS[index]}${holiday ? `, ${holiday.name}` : ''}${saturday ? ', offices closed' : ''}`}
                       style={[
                         styles.day,
+                        saturday && styles.saturday,
                         full && styles.full,
                         holiday?.restricted && styles.restricted,
-                        date === now && !full && styles.today,
+                        date === now && styles.today,
                       ]}
                     >
                       <Text style={[styles.dayText, i % 7 === 0 && styles.sunday, full && styles.fullText]}>{day}</Text>
@@ -143,13 +149,24 @@ function Calendar({ onClose }: { onClose: () => void }) {
               </View>
             ))
           ) : (
-            <Text style={styles.date}>No government holidays this month.</Text>
+            <Text style={styles.date}>No festivals or public holidays this month.</Text>
           )}
+          {closedSaturdays.length ? (
+            <View style={styles.row}>
+              <View style={[styles.mark, styles.saturday]} />
+              <View style={styles.rowTexts}>
+                <Text style={styles.name}>Second and fourth Saturday</Text>
+                <Text style={styles.date}>
+                  Sat {closedSaturdays[0]} and Sat {closedSaturdays[1]} {MONTHS[index]} · Offices closed
+                </Text>
+              </View>
+            </View>
+          ) : null}
         </View>
 
         <Text style={styles.note}>
-          From the Sikkim Home Department holiday list for {year} (07/Home/2026). Festival dates can change, so check
-          before you plan. On a restricted holiday, offices stay open and staff may choose to take leave.
+          From the Sikkim Home Department holiday list for 2027 (No. 107/Home/2026). Dates can change, so check before
+          you plan. On a restricted holiday, offices stay open and staff may choose to take leave.
         </Text>
       </ScrollView>
     </View>
@@ -207,7 +224,8 @@ const styles = StyleSheet.create({
   full: { backgroundColor: colors.slate },
   fullText: { color: '#FFFFFF', fontWeight: '700' },
   restricted: { borderWidth: 1.5, borderColor: colors.slate },
-  today: { backgroundColor: '#DDE4EC' },
+  saturday: { backgroundColor: '#CBD5E1' },
+  today: { borderWidth: 2, borderColor: colors.gold },
   list: { marginTop: space.lg, gap: space.md },
   row: { flexDirection: 'row', gap: 10 },
   mark: { width: 12, height: 12, borderRadius: radius.pill, marginTop: 5 },

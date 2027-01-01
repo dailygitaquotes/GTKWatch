@@ -176,5 +176,14 @@
     "date": "2027-12-28",
     "name": "Losoong / Namsoong (Tamu Lochar on 30 December)",
     "endDate": "2027-12-31"
+  },
+  {
+    "date": "2028-01-01",
+    "name": "Losoong / Namsoong"
+  },
+  {
+    "date": "2028-01-03",
+    "endDate": "2028-01-04",
+    "name": "Nyenpa Guzom"
   }
 ]
